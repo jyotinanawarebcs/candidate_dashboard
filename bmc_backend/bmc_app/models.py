@@ -159,6 +159,44 @@ class Voter(models.Model):
 
 from django.db import models
 
+# bmc_app/models.py
+from django.db import models
+
+# Aapke existing models ke saath add karo:
+
+class BMCElection2017(models.Model):
+    """Simple model for 2017 BMC Election"""
+    year = models.IntegerField(default=2017)
+    name = models.CharField(max_length=100, default="BMC Election 2017")
+    
+    def __str__(self):
+        return self.name
+
+class Ward2017(models.Model):
+    """Simple ward model for 2017 election"""
+    election = models.ForeignKey(BMCElection2017, on_delete=models.CASCADE, related_name="wards")
+    ward_number = models.IntegerField()
+    
+    class Meta:
+        unique_together = ['election', 'ward_number']
+    
+    def __str__(self):
+        return f"Ward {self.ward_number} - 2017"
+
+class Candidate2017(models.Model):
+    """Candidate model with ONLY required fields"""
+    ward = models.ForeignKey(Ward2017, on_delete=models.CASCADE, related_name="candidates")
+    rank = models.IntegerField()
+    name = models.CharField(max_length=200)
+    party = models.CharField(max_length=100)
+    total_votes = models.IntegerField()
+    status = models.CharField(max_length=50)  # 'Winner', 'Trailing', 'Lost'
+    
+    class Meta:
+        ordering = ['ward', 'rank']
+    
+    def __str__(self):
+        return f"Rank {self.rank}: {self.name}"
 class Constituency(models.Model):
     name = models.CharField(max_length=100, unique=True)
 
