@@ -53,6 +53,31 @@ export default function Sidebar({ isOpen }) {
               Map
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/all-wards" activeclassname="active">
+              BMC_Wards
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/all-candidate" activeclassname="active">
+              All Candidate
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/all-candidate-result" activeclassname="active">
+              Election Result List
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/bmc-2025" activeclassname="active">
+              BMC 2025
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/candidate-profile" activeclassname="active">
+              candidate Profile
+            </NavLink>
+          </li>
         </ul>
       </nav>
 

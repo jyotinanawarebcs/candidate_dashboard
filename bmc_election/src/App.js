@@ -13,6 +13,15 @@ import VoterList from "./pages/voters-list/Voters-List";
 import VoterDetail from "./pages/Voters_details/Voters-details";
 import Map from "./pages/map-page/map";
 
+//new imports
+import BMCAllWards from "./pages/bmc-election/BMCAllWards";
+import AllCandidate from "./pages/all_candidate/AllCandidate";
+import AllCandidateResult from "./pages/all_candidate_result/AllCandidateResult";
+import BMC2025 from "./pages/BMC_2025/BMC2025";
+import CandidateProfile from "./pages/candidate-profile/CandidateProfile";
+
+
+
 
 function App() {
   return (
@@ -39,6 +48,12 @@ function App() {
           <Route path="/voters-list" element={<VoterList />} />
           <Route path="/voters-details" element={<VoterDetail />} />
           <Route path="/map" element={<Map />} />
+            {/* NEW ROUTE */}
+          <Route path="/all-wards" element={<BMCAllWards />} />
+          <Route path="/all-candidate" element={<AllCandidate />} />
+          <Route path="/all-candidate-result" element={<AllCandidateResult />} />
+          <Route path="/bmc-2025" element={<BMC2025 />} />
+          <Route path="/candidate-profile" element={<CandidateProfile />} />
 
           
           

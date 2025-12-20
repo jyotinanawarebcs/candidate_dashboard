@@ -1,0 +1,118 @@
+.corp-page {
+  padding: 30px;
+  background: #f5f9ff;
+  font-family: Arial, sans-serif;
+}
+
+/* TITLE */
+.corp-title {
+  font-size: 22px;
+  color: #1e40af;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.corp-title span {
+  font-weight: normal;
+  color: #475569;
+}
+
+/* ACTION BUTTONS */
+.corp-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.corp-actions button {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #e6edfd;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1e3a8a;
+  transition: 0.2s;
+}
+
+.corp-actions button:hover {
+  background: #dbeafe;
+}
+
+.corp-actions .active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* TABLE BOX */
+.corp-table-box {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* ROW HOVER */
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* LINK STYLE */
+.corp-link {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.corp-link:hover {
+  text-decoration: underline;
+}
+
+/* PAGINATION */
+.corp-pagination {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.corp-pagination button,
+.corp-pagination span {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: #eef2ff;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.corp-pagination button:hover,
+.corp-pagination span:hover {
+  background: #dbeafe;
+}
+
+.corp-pagination .active {
+  background: #2563eb;
+  color: white;
+}

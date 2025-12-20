@@ -80,57 +80,57 @@ class CandidateExcelDataView(APIView):
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-from .models import ElectionResult, Ward, Candidate
+from .models import  Ward, Candidate
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-@api_view(['GET'])
-def ward_results(request, ward_number):
+# @api_view(['GET'])
+# def ward_results(request, ward_number):
 
-    # First get the ward
-    try:
-        ward = Ward.objects.get(ward_no=ward_number)
-    except Ward.DoesNotExist:
-        return Response({"error": "Ward not found"}, status=404)
+#     # First get the ward
+#     try:
+#         ward = Ward.objects.get(ward_no=ward_number)
+#     except Ward.DoesNotExist:
+#         return Response({"error": "Ward not found"}, status=404)
 
-    # Get all candidates + results for this ward
-    results = (
-        ElectionResult.objects
-        .filter(candidate__ward=ward)
-        .select_related('candidate', 'candidate__party')
-        .order_by('-votes')
-    )
+#     # Get all candidates + results for this ward
+#     results = (
+#         ElectionResult.objects
+#         .filter(candidate__ward=ward)
+#         .select_related('candidate', 'candidate__party')
+#         .order_by('-votes')
+#     )
 
-    if not results:
-        return Response({"error": "No result data"}, status=404)
+#     if not results:
+#         return Response({"error": "No result data"}, status=404)
 
-    winner = results[0]
-    runnerups = results[1:3]   # top 2 only
+#     winner = results[0]
+#     runnerups = results[1:3]   # top 2 only
 
-    # --- ⚠ IMPORTANT ---
-    # YOU DO NOT HAVE A MODEL FOR BOOTH-WISE RESULTS.
-    # So I am returning empty booth data for now.
-    # Tell me the booth table name and fields and I will fix it.
-    booth_data = []
+#     # --- ⚠ IMPORTANT ---
+#     # YOU DO NOT HAVE A MODEL FOR BOOTH-WISE RESULTS.
+#     # So I am returning empty booth data for now.
+#     # Tell me the booth table name and fields and I will fix it.
+#     booth_data = []
 
-    return Response({
-        "ward_no": ward_number,
-        "ward_name": ward.name,
-        "winner": {
-            "name": winner.candidate.name,
-            "party": winner.candidate.party.name if winner.candidate.party else "IND",
-            "votes": winner.votes,
-            "status": winner.status,
-        },
-        "runnerups": [
-            {
-                "position": r.position,
-                "name": r.candidate.name,
-                "party": r.candidate.party.name if r.candidate.party else "IND",
-                "votes": r.votes,
-                "status": r.status,
-            }
-            for r in runnerups
-        ],
-        "booths": booth_data
-    })
+#     return Response({
+#         "ward_no": ward_number,
+#         "ward_name": ward.name,
+#         "winner": {
+#             "name": winner.candidate.name,
+#             "party": winner.candidate.party.name if winner.candidate.party else "IND",
+#             "votes": winner.votes,
+#             "status": winner.status,
+#         },
+#         "runnerups": [
+#             {
+#                 "position": r.position,
+#                 "name": r.candidate.name,
+#                 "party": r.candidate.party.name if r.candidate.party else "IND",
+#                 "votes": r.votes,
+#                 "status": r.status,
+#             }
+#             for r in runnerups
+#         ],
+#         "booths": booth_data
+#     })

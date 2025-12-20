@@ -1,4 +1,4 @@
-from django.db import models
+""" from django.db import models
 
 class State(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -147,4 +147,53 @@ class Voter(models.Model):
     photo = models.ImageField(upload_to='voter_photos/', blank=True, null=True)
 
     def __str__(self):
-        return self.full_name
+        return self.full_name """
+
+
+
+
+
+
+
+
+
+from django.db import models
+
+class Constituency(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    def __str__(self):
+        return self.name
+
+class Ward(models.Model):
+    constituency = models.ForeignKey(Constituency, on_delete=models.CASCADE, related_name="wards")
+    ward_number = models.CharField(max_length=50)  # e.g. "PRABHAG NO 1 - 1"
+
+    def __str__(self):
+        return f"{self.constituency.name} - {self.ward_number}"
+
+
+class Candidate(models.Model):
+    name = models.CharField(max_length=100)
+    party = models.CharField(max_length=100)
+
+    def __str__(self):
+        return f"{self.name} ({self.party})"
+
+
+class Result(models.Model):
+    ward = models.ForeignKey(Ward, on_delete=models.CASCADE, related_name="results")
+    candidate = models.ForeignKey(Candidate, on_delete=models.CASCADE, related_name="results")
+    total_votes = models.IntegerField()
+
+    def __str__(self):
+        return f"{self.candidate.name} - {self.ward.ward_number} ({self.total_votes})"
+
+
+class PollingBoothResult(models.Model):
+    result = models.ForeignKey(Result, on_delete=models.CASCADE, related_name="booth_results")
+    booth_number = models.IntegerField()  # e.g. 1, 2, 3...
+    votes = models.IntegerField()
+
+    def __str__(self):
+        return f"Booth {self.booth_number} - {self.votes} votes"

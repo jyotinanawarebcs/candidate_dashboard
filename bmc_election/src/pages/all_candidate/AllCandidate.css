@@ -1,0 +1,66 @@
+.ac-container {
+  padding: 30px;
+  background: #f5f7fb;
+}
+
+.ac-top-btn {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.ac-title {
+  font-size: 22px;
+  margin-bottom: 15px;
+  border-bottom: 3px solid #2563eb;
+  display: inline-block;
+}
+
+.ac-table-box {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #eef2ff;
+  font-size: 13px;
+}
+
+.ac-link {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ac-winner {
+  color: green;
+  font-weight: bold;
+}
+
+.ac-trailing {
+  color: orange;
+}
+
+.ac-info-card {
+  margin-top: 25px;
+  background: white;
+  padding: 20px;
+  border-left: 5px solid #2563eb;
+  border-radius: 8px;
+}
